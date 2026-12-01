@@ -1,11 +1,17 @@
-# AI Tutor App
+# 🦆 AI Tutor App
 
 UI v4 is a German-language learning interface for the demo course _KI selbst bauen_. It combines interactive explanations, short exercises and a Socratic tutor. The built-in mock tutor runs locally without an API key.
+
+The app takes its cue from **rubber duck debugging**. Explain a problem out loud to a rubber duck and you may spot the gap in your own thinking just by hearing yourself talk it through. Here, you do most of the talking. This duck can ask a follow-up when you get stuck, so you can work out the next step yourself.
 
 > [!WARNING]
 > **This is an experimental prototype. The full tutor system still needs work before it can run reliably end to end.**
 >
 > Some of the UI is pretty wild. I tried building AI pipelines to develop the individual pieces from start to finish. They can get me to a first draft. Getting to the result I had in mind still takes hands-on work, especially on the exercises and other learning interactions.
+
+## How the learning content fits together
+
+Short lessons introduce an idea, and quick exercises give you a chance to make a prediction or try it yourself. Interactive labs give you room to go deeper, change one thing at a time and see what happens. The magazine is for browsing. Its essays and podcast episodes are picked around the course topics so you can come back to an idea from a different angle, at your own pace.
 
 ## Next steps
 
