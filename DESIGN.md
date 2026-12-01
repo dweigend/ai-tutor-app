@@ -413,16 +413,14 @@ Ein Treffer verhindert die Abnahme. Die verschärften Punkte sind markiert. Die 
 | 9   | **Verschärft:** Text-Slop: Treffer der Sperrliste, Werbefloskel im Titel, überschrittenes Budget, erfundene Zahl oder Quelle, unwahre Datenzeile, geänderter Fachinhalt nach der Redaktion.                                                                               | §6.6, §10.1–§10.4.                                                     |
 | 10  | **Verschärft:** Unruhe im Rahmen: Dauer-Animation, Puls, Bewegung ohne Eingabe außerhalb einer Figur, Scroll-Hijacking oder Scroll-Effekt ohne Aussage, Ente bewegt sich während der Nutzer denkt, `shake` als Urteil, fehlender Endzustand bei reduzierter Bewegung.     | §4.7, §4.8, §4.10, §4.11, §9.2f, §9.2g.                                |
 
-## 16 · Abnahme je Issue
+## 16 · UI acceptance checks
 
-Jedes UI-Issue endet mit diesen Prüfungen, alle in `ui/`, alle schweren Läufe über `heavy-slot`:
+Run these checks from the repository root for each UI change. See the [README](README.md#verify-and-build) for the Node.js version required by the test suite.
 
-1. `npm run format:check`, `npm run lint`, `npm run check`, `npm run check:glyphs`, `npm run check:modules`, `node --experimental-strip-types --test 'src/**/*.test.ts'`, `heavy-slot -- npm run build`.
-2. Chromium gegen `ui/build` bei `390×664`, `390×844` und `1280×800`: jede Route öffnen, Rückweg zur Startseite und Tastaturbedienung prüfen.
-3. **3-Sekunden-Fokus:** Hauptaktion und zentrales Motiv sind sofort erkennbar.
-4. Kontrast: `tokens-contrast.test.ts` für die Rollen, dazu Messung der gerenderten Paare (§5.1), auch in interaktiven Zuständen und auf Text über Bildern.
-5. Form und Stimme im Browser: berechnete Radien nach §3.1, kein Mono außerhalb `[data-code]` (§6.2), keine externe Schrift, kein Fallback (§6.7, §6.8).
-6. Bewegung: reduzierte Bewegung emulieren (§4.8), Ruhe-Messung (§4.7).
-7. Anti-Slop-Prüfliste §15 vollständig, Spielfreude nach §1.7.
-
-Der Prüfbeleg für `#33`, `#41` und `#45` Teil 1 liegt in [`arbeitsplan/02-ui/pruefbeleg-v3-1.md`](../arbeitsplan/02-ui/pruefbeleg-v3-1.md).
+1. Run `npm run lint`, `npm run check`, `npm run check:glyphs`, `npm run check:modules`, `node --experimental-strip-types --test 'src/**/*.test.ts'` and `npm run build`.
+2. Run `npm run preview` to serve the build. Open every route in Chromium at 390×664, 390×844 and 1280×800. Check keyboard operation and the route back to the home screen.
+3. Check that the main action and focal element are clear within three seconds.
+4. Check contrast roles with `tokens-contrast.test.ts`. Measure contrast in the rendered UI (§5.1), including interactive states and text over images.
+5. Check computed corner radii (§3.1), monospace use inside `[data-code]` only (§6.2) and that the browser uses the bundled fonts without falling back (§6.7, §6.8).
+6. Emulate reduced motion (§4.8) and check what moves when the UI is idle (§4.7).
+7. Run through the checklist in §15 and check that interactions are playful where §1.7 calls for it.

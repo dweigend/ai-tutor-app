@@ -13,6 +13,12 @@ The app takes its cue from **rubber duck debugging**. Explain a problem out loud
 
 Short lessons introduce an idea, and quick exercises give you a chance to make a prediction or try it yourself. Interactive labs give you room to go deeper, change one thing at a time and see what happens. The magazine is for browsing. Its essays and podcast episodes are picked around the course topics so you can come back to an idea from a different angle, at your own pace.
 
+### What the learning environment should support
+
+- **Understanding.** Ask learners to make a prediction or try the task before showing feedback. Offer a small hint first and give more specific help if they are still stuck.
+- **Transfer.** Give learners a problem they have not seen before. Lock tutor help and hints during the probe so learners apply the principle on their own.
+- **Creative use of knowledge.** Use exploratory labs and open tasks where learners propose an approach before seeing a generated answer, test variations and explain their choices.
+
 ## Next steps
 
 I want a toolkit for putting together interactive tutorials, along the lines of shadcn, with primitives like Bits UI and the tutor’s own visual style. The idea is to assemble a lesson from reusable pieces like prediction prompts, sliders, diagrams and feedback.
@@ -21,18 +27,20 @@ There are a few building blocks here already. The tutorial toolkit is still to b
 
 ## Run locally
 
-Use Node.js `^20.19.0 || ^22.12.0 || >=24.0.0` and npm.
+Use Node.js `^22.15.0 || >=24.0.0` and npm.
 
 ```sh
 npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open `http://127.0.0.1:5173`. The app starts in demo mode by default. The top-edge drawer opens settings for the tutor connection, speech and local learning memory. A live backend can be configured with `PUBLIC_TUTOR_API_URL` or a deployed `tutor-config.json`. The [architecture guide](docs/ARCHITECTURE.md) documents the mock and HTTP clients.
+Open `http://127.0.0.1:5173`. The app starts in demo mode by default. The top-edge drawer opens settings for the tutor connection, speech and local learning memory. To use a live backend, set `PUBLIC_TUTOR_API_URL` or deploy a `tutor-config.json` that points to a backend implementing the legacy turn-stream API. The app sends requests with cookie credentials to `/api/v1/tutor/turn`, `/api/v1/tutor/stream`, `/api/v1/exercises/evaluate` and `/api/v1/activity/mirror`.
+
+Current `ai-tutor-core` uses Bearer authentication with a session API, including `POST /api/v1/sessions/{id}/inputs` and `GET /api/v1/sessions/{id}/events`. Connecting directly to it requires updating the app's HTTP adapter to use that API. See the [app architecture guide](docs/ARCHITECTURE.md) and [core API guide](https://github.com/dweigend/ai-tutor-core/blob/main/docs/guides/contracts-and-operations.md).
 
 ## Development preview gallery
 
-These screenshots show the built-in demo in the development preview (`aac5d63c`). Desktop (1280×800) and mobile (390×844) captures use 2× pixel density.
+These screenshots show the built-in demo in the development preview. Desktop (1280×800) and mobile (390×844) captures use 2× pixel density.
 
 | Home · desktop                                                       | Exercises · mobile                                             | Tutor · mobile                                                      |
 | -------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------- |
@@ -67,6 +75,8 @@ These screenshots show the built-in demo in the development preview (`aac5d63c`)
 The app uses deterministic demo fixtures. It explores how tutoring can support assisted practice and still leave room to test unassisted transfer. The repository records software checks. See the [design contract](DESIGN.md) for interaction rules and [ai-tutor-core](https://github.com/dweigend/ai-tutor-core) and [ai-tutor-bench](https://github.com/dweigend/ai-tutor-bench) for the companion backend and evaluation harness.
 
 ## Verify and build
+
+Use Node.js 24.5.0 or later for the full test suite. The learning-memory test uses `navigator.locks`.
 
 ```sh
 npm run lint
