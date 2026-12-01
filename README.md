@@ -13,18 +13,17 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Open `http://127.0.0.1:5173`. The app starts in demo mode by default. The top-edge drawer opens settings for the tutor connection, speech and local learning memory. A live backend can be configured with `PUBLIC_TUTOR_API_URL` or a deployed `tutor-config.json`. The [architecture guide](docs/ARCHITECTURE.md) documents the mock and HTTP clients.
 
-## UI v4 gallery
+## Development preview gallery
 
-Screenshots at 2× pixel density from desktop (1280×800) and mobile (390×844).
+These screenshots show the built-in demo in the development preview (`aac5d63c`). Desktop (1280×800) and mobile (390×844) captures use 2× pixel density.
 
-| Home · desktop                                                       | Exercises · mobile                                              | Tutor · mobile                                                      |
-| -------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![Desktop home and its tile grid](docs/screenshots/home-desktop.png) | ![Mobile learning queue](docs/screenshots/exercises-mobile.png) | ![Mobile tutor with the 3D duck](docs/screenshots/tutor-mobile.png) |
+| Home · desktop                                                       | Exercises · mobile                                             | Tutor · mobile                                                      |
+| -------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| ![Desktop home and its tile grid](docs/screenshots/home-desktop.png) | ![Mobile exercise list](docs/screenshots/exercises-mobile.png) | ![Mobile tutor with the 3D duck](docs/screenshots/tutor-mobile.png) |
 
 | Screen                    | Desktop                                                   | Mobile                                                  |
 | ------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
 | Home                      | [Desktop](docs/screenshots/home-desktop.png)              | [Mobile](docs/screenshots/home-mobile.png)              |
-| Learning queue on home    | [Desktop](docs/screenshots/home-queue-desktop.png)        | [Mobile](docs/screenshots/home-queue-mobile.png)        |
 | Attention lab             | [Desktop](docs/screenshots/attention-desktop.png)         | [Mobile](docs/screenshots/attention-mobile.png)         |
 | Attention bubbles         | [Desktop](docs/screenshots/attention-bubbles-desktop.png) | [Mobile](docs/screenshots/attention-bubbles-mobile.png) |
 | Backpropagation lab       | [Desktop](docs/screenshots/backpropagation-desktop.png)   | [Mobile](docs/screenshots/backpropagation-mobile.png)   |
@@ -34,6 +33,7 @@ Screenshots at 2× pixel density from desktop (1280×800) and mobile (390×844).
 | Code exercise             | [Desktop](docs/screenshots/exercise-code-desktop.png)     | [Mobile](docs/screenshots/exercise-code-mobile.png)     |
 | Sketch exercise           | [Desktop](docs/screenshots/exercise-sketch-desktop.png)   | [Mobile](docs/screenshots/exercise-sketch-mobile.png)   |
 | Tutor                     | [Desktop](docs/screenshots/tutor-desktop.png)             | [Mobile](docs/screenshots/tutor-mobile.png)             |
+| Tutor options             | [Desktop](docs/screenshots/tutor-options-desktop.png)     | [Mobile](docs/screenshots/tutor-options-mobile.png)     |
 | Tutor wardrobe Easter egg | [Desktop](docs/screenshots/tutor-hipster-desktop.png)     | [Mobile](docs/screenshots/tutor-hipster-mobile.png)     |
 | Whiteboard                | [Desktop](docs/screenshots/whiteboard-desktop.png)        | [Mobile](docs/screenshots/whiteboard-mobile.png)        |
 | Activity                  | [Desktop](docs/screenshots/activity-desktop.png)          | [Mobile](docs/screenshots/activity-mobile.png)          |
