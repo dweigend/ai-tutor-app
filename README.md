@@ -2,6 +2,17 @@
 
 UI v4 is a German-language learning interface for the demo course _KI selbst bauen_. It combines interactive explanations, short exercises and a Socratic tutor. The built-in mock tutor runs locally without an API key.
 
+> [!WARNING]
+> **This is an experimental prototype. The full tutor system still needs work before it can run reliably end to end.**
+>
+> Some of the UI is pretty wild. I tried building AI pipelines to develop the individual pieces from start to finish. They can get me to a first draft. Getting to the result I had in mind still takes hands-on work, especially on the exercises and other learning interactions.
+
+## Next steps
+
+I want a toolkit for putting together interactive tutorials, along the lines of shadcn, with primitives like Bits UI and the tutor’s own visual style. The idea is to assemble a lesson from reusable pieces like prediction prompts, sliders, diagrams and feedback.
+
+There are a few building blocks here already. The tutorial toolkit is still to be built. I’ll start by refining the learning components by hand and use that work to decide what belongs in the kit.
+
 ## Run locally
 
 Use Node.js `^20.19.0 || ^22.12.0 || >=24.0.0` and npm.
